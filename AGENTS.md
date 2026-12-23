@@ -89,3 +89,4 @@ Devin 云端会话的附加常驻约束（与「全局约定」并用）。
 4. **凭据**：不把密钥/令牌写进代码、日志、提交或聊天；不打印 `.env`；使用 Devin Secrets/环境变量。
 5. **Git**：只做加法——不 force-push、不改 git config、不重写历史、不 checkout/restore 覆盖未提交内容；在分支/PR 作业。
 6. **收尾**：每次任务结束说明 改了什么 / 验证产物 / 未做项；未验证如实标注。
+7. **同步**：本规则随 Plugin `vipassi-agent-rules` 从仓库默认分支自动更新（由本地 SSOT `ai-instructions/devin-plugin` 生成）；与本地不一致时以仓库默认分支最新版本为准。
