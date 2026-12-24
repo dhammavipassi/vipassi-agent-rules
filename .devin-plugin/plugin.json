@@ -1,6 +1,6 @@
 {
   "name": "vipassi-agent-rules",
-  "version": "1.0.0+16b1070be9",
+  "version": "1.0.0+a69f51c60b",
   "description": "Personal agent rules and skills mirrored from local ai-instructions (cloud-adapted AGENTS.md, cloud guardrails, PreToolUse guard hook, 66 skills)",
   "author": {
     "name": "dhammavipassi"
