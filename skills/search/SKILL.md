@@ -30,7 +30,7 @@ python3 scripts/route_url.py "<URL>"
 
 ## 输出目录契约
 
-- 先确定调用方指定的绝对落点；未指定时使用 `runs/<run_date>/<主题>/调研/<通道>/`。原生件按通道放入落点，并保留来源 URL、引擎实际源路径、运行时间与状态。
+- 先确定调用方指定的绝对落点；未指定时执行 `python3 {baseDir}/scripts/resolve_output_dir.py --topic "<主题>" --channel "<通道>"`，以其 stdout 为唯一默认落点。解析规则：调用方在 `~/Github_projects/<项目>/` 内时用 `<项目>/runs/<run_date>/<主题>/调研/<通道>/`；其余 cwd（含 `~/Obsidian`）一律用 `~/.local/state/search/runs/<run_date>/<主题>/调研/<通道>/`。Vault 不收原始调研运行件；需要入库时另按 learning/signal/content 的消化契约写正式笔记。原生件按通道放入落点，并保留来源 URL、引擎实际源路径、运行时间与状态。
 - 外部引擎有固定目录时按原命令执行，结束后复制非敏感原始件到调用方落点；固定源路径见 `references/引擎契约.md`，不向这些命令追加不存在的 `--out`（X 书签导出器除外）。
 - 保留原始 manifest、stop_reason 和 `source_path`/`collected_path`/`manifest_path`；缺失字段标记 `unavailable`，不补造。
 - 状态：非零退出、引擎报错或原始件不可读 → `ERROR`；缺引擎/认证/宿主能力/源路径 → `BLOCKED`；exit 0 无结果 → `EMPTY`；未穷尽 → `PARTIAL`。报告写引擎返回的真实绝对路径，没生成就写“未生成”。
