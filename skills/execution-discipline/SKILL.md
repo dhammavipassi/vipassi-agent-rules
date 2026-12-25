@@ -150,6 +150,21 @@ description: 六段执行纪律（对齐→定界→拆解→执行→交付→�
 - **禁止**：用自然语言规则兜底可机械化的问题；未做负控证明就宣称门禁有效；未经确认改全局规则文件。
 - **判据**：同一纠错不再以自然语言重复出现，且新增机械检查具备负控挂红证据。
 
+## 工程开发流水线（后端/Coding 技能编排）
+
+任务命中「触发后端 / 后端流水线 / 开发流水线 / coding 流水线」或本文件时，按六段周期与已装技能的顺序映射执行；技能本体保持原生，按 Skill 自身的 Skill 机制调用，引用其对应能力，不复制正文。
+
+| 步骤 | 调用的 Skill 与其能力 | 进入 / 跳过条件 |
+|---|---|---|
+| Step 0 · 摸底分诊 | `project-align`（`triage_align.py` 分诊 / `zero-to-one-playbook.md`）；外部开源仓先用 `deepwiki` 读架构 | 新建项目或存量大改必走；单点小修跳过 |
+| Step 1 · 承重定界 | `keel`（模块边界、接口契约、唯一写入者、失败恢复闭环、退役计划）；概念卡壳用 `pstack/reframe` 拆旧行话 | 动模块/状态/契约必走；固定架构内修改跳过 |
+| Step 2 · 实现编码 | `coding-protocol`（风险分级最小改动、`<= 800L`、`AST_CYCLES=0`、零双轨 shim）；Claude SDK 先读 `claude-api`；强类型概率裁决用 `typesafe-ai`；开源任务后端选型用 `task-backend`；多方案赛马/并行写审用 `pstack/poteto-mode`（`swarm` / `arena`） | 每次写代码必走主干 |
+| Step 3 · 排障攻坚 | `pstack/runtime-forensics` + `trace-forensics`（运行时取证）；性能走 `coding-protocol/references/verification.md` + `pstack/benchmark-checklist` + `pstack/hillclimb`（防测偏、单变量爬山）；情报管道故障切 `pipe-rescue` | 性能瓶颈或同前提两次未解时切入 |
+| Step 4 · 实证验收 | ① `run` 拉起真实应用跑用户面（必要时 `pstack/create-verification-skill`）② `project-align` 9 维反样例过拟合自查 + `scaffold_arch_gate.py`（锁 `C901 <= 15`、零环）③ 并发/状态机按需 `pstack/create-formal-verification-skill` + `statechart` ④ `code-review`（找 Bug）→ `simplify` + `pstack:comment-sicko`（清绕路）→ `security-review`（安全边界）→ 高风险再上 `pstack/interrogate` 对抗审查 | 中高风险改动按序走完；小修至少跑真实行为验证 + `code-review` |
+| Step 5 · 叠加收口 | 复发 Bug 走 `pstack/correct` 沉淀机械门禁；对象为 Skill 包叠加 `qiaomu-meta-skill`；多段依赖改动用 `gh-stack` 拆栈评审；公开发布前走 `open-source-launch`（12 维审计 + 净室导出）；跨仓同步与系统治理归 `daily-sync` / `governance` | 按交付形态命中即执行 |
+
+判据：每步交付附该 Skill 要求的实测回执（命令 + 退出码）；被跳过的步骤说明触发条件未命中。
+
 ## 阶段接力与并行分叉（Handoff & Fork）
 
 - **触发**：跨大阶段切换（调研 → 实现 → 验证/文档），或单线程上下文持续膨胀、即将触发有损自动压缩前。
