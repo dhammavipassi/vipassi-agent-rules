@@ -27,7 +27,7 @@ metadata:
 2. **Git 与社区源同步（`phase12_projects`）**：`{baseDir}/scripts/run.sh --apply --yes` 按 `registry.json` 驱动 `sync-upstream.sh` 一次完成，并将 `runtime_contract` 项目前后指纹写入 `$STATE_DIR/last-sync-delta.jsonl`；`reference-check` 经 `closure_cli.py check-one` 按 `watch_paths` 判定水位（零命中不推复核任务、不写复核摘要）；`relevant_behind>0` 时由 `borrow-map-review.sh` 双写 OmniFocus「⚙️ 系统推送 / 复核收件箱」单槽位复核任务与 automation-hub 摘要。
 3. **快照轴闭环与消费者验证（`phase13_closures` + `phase13b_consumer_verify`）**：先跑声明 `closure_cmd` 的快照闭环，再对 `last-sync-delta.jsonl` 中有真实变更的 `runtime_contract` 项目运行 `closure_cli.py verify-consumers`（无变更时零开销跳过）。
 4. **社区源审计与插件闭环**：`phase3_community` 校验社区目录边界；`obsidian-plugin-update.sh --apply` + `phase38_bundle_reconcile` 恢复插件与补丁；`phase4_symlinks` 刷新跨平台软链；`phase39_life_architecture` 从三份真源 + OmniFocus 重新生成生命架构全景图投影（只写投影视图，不碰真源）。
-5. **跨项目复核记账**：所有 `reference_digest` / `methodology_align` / `on_demand_archive` 水位统一记入 Git 追踪的 `docs/reference-projects/closure-ledger.json`，仅由显式 `closure_cli.py record` 原子推进。
+5. **跨项目复核记账与自演化收口（`phase13c_self_evolve`）**：所有 `reference_digest` / `methodology_align` / `on_demand_archive` 水位统一记入 Git 追踪的 `docs/reference-projects/closure-ledger.json`，仅由显式 `closure_cli.py record` 原子推进；`auto-triage` 只自动核销 Git 可证明的噪声/零命中，`evolve-sandbox` 对未裁决上游差异生成 Owner 提案，未变化的 READY 提案按 `remote_sha` 复用而不重复开沙盒；终端回执必须显示 `pending_owner` 数量。全阶段通过后写入 `$STATE_DIR/last-success.env`，供 runner 与手动执行共用同一幂等成功回执。
 
 ## 主要脚本与只读契约
 
