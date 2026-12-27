@@ -28,6 +28,7 @@ metadata:
 3. **快照轴闭环与消费者验证（`phase13_closures` + `phase13b_consumer_verify`）**：先跑声明 `closure_cmd` 的快照闭环，再对 `last-sync-delta.jsonl` 中有真实变更的 `runtime_contract` 项目运行 `closure_cli.py verify-consumers`（无变更时零开销跳过）。
 4. **社区源审计与插件闭环**：`phase3_community` 校验社区目录边界；`obsidian-plugin-update.sh --apply` + `phase38_bundle_reconcile` 恢复插件与补丁；`phase4_symlinks` 刷新跨平台软链；`phase39_life_architecture` 从三份真源 + OmniFocus 重新生成生命架构全景图投影（只写投影视图，不碰真源）。
 5. **跨项目复核记账与自演化收口（`phase13c_self_evolve`）**：所有 `reference_digest` / `methodology_align` / `on_demand_archive` 水位统一记入 Git 追踪的 `docs/reference-projects/closure-ledger.json`，仅由显式 `closure_cli.py record` 原子推进；`auto-triage` 只自动核销 Git 可证明的噪声/零命中，并把同一 `remote_sha` 的既有 READY 提案改判 `AUTO_CLOSED`（保留证据、不再冒充 Owner 待办）；`evolve-sandbox` 对未裁决上游差异生成 Owner 提案，未变化的 READY 提案按 `remote_sha` 复用而不重复开沙盒；终端回执必须显示 `pending_owner` 数量。全阶段通过后写入 `$STATE_DIR/last-success.env`，供 runner 与手动执行共用同一幂等成功回执。
+   - **提案卡生命周期**：READY 卡只在其 `(project, remote_sha)` 仍待裁决时存活。三条终态路径全部保证据不删卡：`AUTO_CLOSED`（auto-triage 噪声核销）、`DECIDED`（`closure_cli.py record` 记账时同 SHA 卡自动收口，agent/human 裁决不再留谎）、`SUPERSEDED`（`evolve-plan --write-queue` 重建队列时清扫不再 pending 的旧卡）。live-feed 数据源（`review_mode=live-feed`，如代理规则集这类以分支 HEAD 直读的远程 URL 数据）的纯数据翻涌由 `LIVE_FEED_DATA_CHURN` 规则自动核销，CI/契约/可执行文件仍升级裁决。
 
 ## 主要脚本与只读契约
 
