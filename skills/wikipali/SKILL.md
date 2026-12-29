@@ -29,6 +29,11 @@ wikipali versions <book:para>              # 查看某坐标现有译本
 wikipali guide conventions                 # 打印共享约定（api-read / api-write 同理）
 ```
 
+## 输出契约
+
+- 词典与形态查询直出 `word` / `forms` 返回的词头、词性、词根拆解与各辞书释义。
+- 文献引用直出 `ref` / `locate` 返回的标准化坐标（如 `[a.ni.4. 87:1322; 缅 aṃ 1 p.476](https://www.wikipali.cc/...)`）；未命中时明确标注未查到，严禁编造坐标。
+
 ## 写入与登录边界
 
 - 写侧命令（`write` / `term-add` / `discuss-add` / `note-push` 等）须先由本人在终端运行 `wikipali-login`（凭据存 `~/.wikipali/credentials.json`，`0600`）；AI 不接触、不回显密码。
