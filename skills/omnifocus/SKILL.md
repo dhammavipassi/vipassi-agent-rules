@@ -9,7 +9,7 @@ metadata:
 
 # omnifocus: OmniFocus 任务管理助手
 
-`scripts/omnifocus-sync.sh` 是人机交互与日程编排（`learning` / `omnifocus`）的运行时写口，`lib/omnifocus/` 承载 JXA 逻辑。推送出口 `_scripts/push_omnifocus_task.sh` 承载两类写入：**人类区**（业务回执、用户提醒）与 **`⚙️ 系统推送` 机器区**（8 个容器：`管道故障`、`系统维护`、`源料管道监控`、`音视频沉淀`、`PRJ-Life-Rhythm`、`Daily Health`、`居易俟命`、`复核收件箱`）。机器任务遵守六条铁律：单槽位标题 `动作 · 标识`、`--due-mode none` 永无 Due、`--replace` 覆盖、恢复时自动完成（`resolve_omnifocus_alert.sh`）、与 `_scripts/failure_gate.py` / automation-hub digest 双写、8 容器只允许 `onHold` 严禁 Drop。references 按需展开，架构图见 `architecture.md`。
+`scripts/omnifocus-sync.sh` 是人机交互与日程编排（`learning` / `omnifocus`）的运行时写口，`lib/omnifocus/` 承载 JXA 逻辑。推送出口 `_scripts/push_omnifocus_task.sh` 承载两类写入：**人类区**（业务回执、用户提醒）与 **`⚙️ 系统推送` 机器区**（8 个容器：`管道故障`、`系统维护`、`源料巡查`、`音视频手记`、`日常节律`、`每日健康`、`居易俟命`、`待核事项`）。机器任务遵守六条铁律：单槽位标题 `动作 · 标识`、`--due-mode none` 永无 Due、`--replace` 覆盖、恢复时自动完成（`resolve_omnifocus_alert.sh`）、与 `_scripts/failure_gate.py` / automation-hub digest 双写、8 容器只允许 `onHold` 严禁 Drop。references 按需展开，架构图见 `architecture.md`。
 
 ## 输入、输出与 Owner
 
