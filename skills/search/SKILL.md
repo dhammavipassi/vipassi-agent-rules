@@ -1,14 +1,16 @@
 ---
 name: search
-description: "全源检索工作台：当用户明确要求搜索、调研、抓取正文、拆解账号或监听时触发（URL 正文抓取与 x.com/twitter.com 平台路由统一先经本 skill 的 route_url.py 执行）；覆盖 X/Twitter（含书签线程）、Reddit/HN、小红书、公众号、视频号、B站、YouTube、GitHub、知乎、豆瓣、V2EX 与付费墙。边界：裸发链接/默认研判→signal；创作发布→content；私域聊天→wechat；飞书→lark。"
+description: "全源检索工作台：当用户明确要求搜索、调研、抓取正文、拆解账号或监听时触发（URL 正文抓取与 x.com/twitter.com 平台路由统一先经本 skill 的 route_url.py 执行）；覆盖 X/Twitter（含书签线程）、Reddit/HN、小红书、公众号、视频号、B站、YouTube、GitHub、知乎、豆瓣、V2EX 与付费墙。「调研/研究/查一下某主题」类请求一律经本 skill 编排，通用网页先走原生 WebSearch/WebFetch、平台检索走引擎委托表、深研走三层工作流——禁止裸 WebSearch 糊弄即收。边界：裸发链接/默认研判→signal；创作发布→content；私域聊天→wechat；飞书→lark。"
 metadata:
   author: dhammavipassi
-  version: "0.3.0"
+  version: "0.3.1"
 ---
 
 # search
 
 意图过澄清门：唯一命中即执行，多走向按 `references/意图澄清.md` 确认目标、平台。平台检索、书签、订阅、付费墙走专用引擎；通用网页先走原生，不够再升级。包负责路由和验收。
+
+> 正向编排：凡「调研/研究/查一下某主题」类请求（无论是否点平台名）入口都在本 skill——按意图×平台命中引擎委托表，通用网页先用原生 WebSearch/WebFetch，不够再升级第二层平台引擎或第三层 Deep Research；裸 WebSearch 搜两下就收算编排漏检。
 
 ## 调用与跨轮契约
 
