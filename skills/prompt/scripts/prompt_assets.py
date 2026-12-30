@@ -252,24 +252,6 @@ def load_efficacy(assets: Path) -> list[dict]:
     return []
 
 
-def reference_index(assets: Path, stems: set[str]) -> dict[str, int]:
-    """Count exact stem references in Production, Workbench, and live skill prompts."""
-    roots = [assets / "Production", assets / "Workbench"]
-    live = assets.parent / "skills"
-    if live.is_dir():
-        roots.extend(path for path in live.glob("*/prompts") if path.is_dir())
-    counts: dict[str, int] = {}
-    for root in roots:
-        if not root.is_dir():
-            continue
-        for path in root.rglob("*.md"):
-            text = path.read_text(encoding="utf-8", errors="ignore")
-            for match in re.findall(r"[A-Za-z0-9_一-鿿-]{2,}", text):
-                if match in stems:
-                    counts[match] = counts.get(match, 0) + 1
-    return counts
-
-
 def evidence_for(record: dict, refs: dict[str, int], efficacy: list[dict]) -> tuple[str, str]:
     stem = record["stem"]
     total = refs.get(stem, 0)
