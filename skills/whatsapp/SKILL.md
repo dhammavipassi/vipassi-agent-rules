@@ -1,6 +1,6 @@
 ---
 name: whatsapp
-description: "WhatsApp 无头只读总入口：默认主轨走 wacli（独立多设备 CLI，无需开 WhatsApp Desktop，读命令强制 WACLI_READONLY=1 --read-only，同步走单次静默 sync --once --presence-mode quiet）；离线全量历史/SQL/加密备份走 wacrawl。配对/发送需本人确认。边界：公域搜索→search；外部链接研判→signal；微信→wechat。"
+description: "WhatsApp 本地无头只读总入口：默认主轨走 wacli（独立多设备 CLI，无需开 WhatsApp Desktop，同步最新消息走单次静默 sync --once --presence-mode quiet，读命令强制 WACLI_READONLY=1 --read-only）；离线历史/SQL/加密备份走 wacrawl。配对/发送需本人确认。边界：公域搜索→search；外部链接研判→signal；微信→wechat。"
 ---
 
 # WhatsApp 无头只读总入口
