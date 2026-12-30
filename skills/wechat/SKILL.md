@@ -34,7 +34,7 @@ description: "微信私域本地只读入口：查本机微信聊天记录、群
 | ~~wx.sh hub~~ | 已退役（2026-12-28） | 商单CRM旧设计整体删除，勿用 |
 | `wx.sh vault <cmd>` | yichen vault_cli.py | 离线 vault/FTS/导出 |
 | `wx.sh chatlog <ep>` | chatlog-local (`:5030` 账号2实时 / `:5031` 账号1历史) | 实时便利+媒体直发 |
-| `wx.sh cli <cmd>` | wx-cli-again | 极速只读+V2图片解密+备用取key |
+| `wx.sh cli <cmd>` | wx-cli-again | 极速只读+V2图片解密+`--redact`脱敏+语音缓存转写+备用取key |
 | `wx.sh keys`/`decrypt` | yichen 采集 | 抓 key/解密建 vault（授权门） |
 
 加 `--account 2`/`WX_ACCOUNT=2` 切账号 2。
