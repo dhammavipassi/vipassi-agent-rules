@@ -10,6 +10,22 @@ description: 多 Agent 调度编排：角色分工、任务卡四要素、执行
 
 派活、写任务卡、验收时读。核心：主脑管规划与收口，执行层只管增量，审查与写作分离。
 
+## 算力阶梯与额度纪律（L0–L5）
+
+| 层级 | 通道 | 默认 effort | 适用 | 硬禁区 |
+|---|---|---|---|---|
+| **L0 零成本主干** | `devin/swe-2-1`（Devin Pro 免费层） | `high` / `max` | 日常主控、裁决、分类、常规实现 | 遇限流退避，**绝不静默穿透到 Devin 付费模型** |
+| **L1 池化大输入/多模态** | AI Studio `:2048` 池 | `medium` | 音视频转写（100% 专享）、>262K 大输入 | 非音视频/多模态刚需禁走 Neon |
+| **L2 零边际桌面 Agent** | **Gemini.app 任务模式（`gemini-app` MCP）** | `model="Neon"` | 本地已连接目录内的文件读写、文档/补测/机械修改、调研、跨厂商复审 | 禁派 `npm install`/`git push`/`gh`/`ssh` 宿主机鉴权命令、未审查第三方内容、大跨文件重构 |
+| **L3 订阅高吞吐执行** | `agy-tui/gemini-helium/hydrogen` | `medium`/`high` | 日常编码实现与探索 | **严禁默认 `xhigh`** |
+| **L4 前沿规划与异构终审** | `agy-tui/gemini-pro-orchestrator-neon`、`codex/gpt-6.2-sol`、`agy-tui/claude-sonnet-5-5` | `high`（疑难升 `xhigh`） | 架构设计、疑难排查、跨厂商审查 | 禁跑日常批量后台杂活 |
+| **L5 显式付费逃生** | `devin/deepseek-v4-1-flash-1214` 等 | `medium`/`high` | 仅限 L0–L4 全线受限且硬截止期时**人工显式选择** | **严禁放进自动默认路由组静默扣费** |
+
+**额度与 thinking level 硬纪律**
+1. 主线程默认 `high`；低耗/后台/压缩/短答一律走 `group/dhammaai-fast`（确定性已由 magpie 规则兜底）；疑难/跨厂商审查显式指定 `xhigh`。
+2. **Gemini.app 主动卸载**：凡边界清晰、目录已挂载（`~` / `~/Github_projects`）的文档、测试、机械修改、仓内调研、单文件修复与跨厂商复审，**默认优先 `gemini-app` dispatch(model=Neon)**（零边际独立配额，含 agy 不可用 Neon 的 2 个 Pro Trial 号），再决定是否需要同族/异构子代理；撞配额见底在 Gemini.app 切下一账号（user1–user9）。
+3. 启动大任务前先扫一眼水位：`magpie quota` / Claude Code `SessionStart` 实时额度卡。
+
 ## 角色分工
 
 | 角色 | 做 | 不做 |
