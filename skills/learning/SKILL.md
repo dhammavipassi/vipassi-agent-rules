@@ -13,7 +13,7 @@ metadata:
 
 ## 上位真源
 
-规划、复盘、临时空档与跨 Skill 编排先读三份真源：`2_Areas/Personal/自己/法观.md`（归趣、心法、愿景、生命领域）、`2_Areas/Personal/自己/法观-当前现实.md`（地点、生活档位、每日时间窗、硬约束）、`2_Areas/Personal/自己/2027-年度规划.md`（§一目标、§二本期边界、§三当前因缘载体表；跨年换为 `法观` 顶栏指向的当前阶段规划）。再读 `0_System/weave/learning-orchestration.md` 与 `.irdeck`/OmniFocus 运行态。当前现实与年度边界优先于计划量；改 `法观` 或 `法观-当前现实` 交 `profile` 预览确认后写入，改年度目标/边界/载体表先经 Owner 拍板。`1_Projects/总控视图/生命架构全景图.md` 由 `scripts/render_life_architecture.py` 从三份真源 + OmniFocus 自动投影生成，只读、内容未变不重写、不手改。
+规划、复盘、临时空档与跨 Skill 编排先读三份真源：`2_Areas/Personal/自己/法观.md`（归趣、心法、愿景、生命领域）、`2_Areas/Personal/自己/法观-当前现实.md`（地点、生活档位、每日时间窗、硬约束）、`2_Areas/Personal/自己/2027-年度规划.md`（§一目标、§二本期边界、§三当前因缘载体表；跨年换为 `法观` 顶栏指向的当前阶段规划）。若 `~/Github_projects/Guardian-OS/state/active_reality.json` 存在且日期窗覆盖当天，同时读取作为**实时场景覆层**（多源实证或本人确认的离家场景、`home_rhythm_applicable=false`、静默窗与睡眠提醒优先于静态居家假设；缺失或过期回退 `法观-当前现实.md`，绝不静默改写使命真源）。再读 `0_System/weave/learning-orchestration.md` 与 `.irdeck`/OmniFocus 运行态。当前现实与年度边界优先于计划量；改 `法观` 或 `法观-当前现实` 交 `profile` 预览确认后写入，改年度目标/边界/载体表先经 Owner 拍板。`1_Projects/总控视图/生命架构全景图.md` 由 `scripts/render_life_architecture.py` 从三份真源 + OmniFocus 自动投影生成，只读、内容未变不重写、不手改。
 
 ## 第一不变量：日日有修
 
